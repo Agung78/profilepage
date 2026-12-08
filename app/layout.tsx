@@ -11,6 +11,7 @@ import {
   person,
   stackGroups,
 } from "@/lib/content";
+import { CONTENT_UPDATED } from "@/lib/site-meta";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -33,37 +34,18 @@ const mono = JetBrains_Mono({
 });
 
 const DESCRIPTION =
-  "Forward Deployed Engineer at HeyRCG!: Vue, NestJS, Next.js, GCP, BigQuery, Snowflake. Co-Founder & CTO at AI WorkLabs. Based in Bali, Indonesia.";
+  "Head of AI Enablement at HeyRCG!: Vue, NestJS, Next.js, GCP, BigQuery, Snowflake. Co-Founder & CTO at Kyron Engineering. Based in Bali, Indonesia.";
 
 export const metadata: Metadata = {
   /* Without metadataBase, Next resolves social image and canonical URLs
      against http://localhost:3000 at build time. */
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${person.name} — Forward Deployed Engineer`,
+    default: `${person.name} — ${person.currentRole}`,
     template: `%s | ${person.name}`,
   },
   description: DESCRIPTION,
   applicationName: `${person.name} — Portfolio`,
-  keywords: [
-    "Forward Deployed Engineer",
-    "Solutions Engineer",
-    "Platform Engineer",
-    "BigQuery",
-    "Snowflake",
-    "Next.js",
-    "NestJS",
-    "Vue.js",
-    "Node.js",
-    "Python",
-    "Google Cloud Platform",
-    "Azure Databricks",
-    "PySpark",
-    "Data Engineering",
-    "Fintech",
-    "CTO",
-    person.name,
-  ],
   authors: [{ name: person.name, url: person.linkedin }],
   creator: person.name,
   alternates: { canonical: SITE_URL + "/" },
@@ -71,13 +53,13 @@ export const metadata: Metadata = {
     type: "profile",
     locale: "en_US",
     url: SITE_URL + "/",
-    title: `${person.name} — Forward Deployed Engineer`,
+    title: `${person.name} — ${person.currentRole}`,
     description: DESCRIPTION,
     siteName: `${person.name} — Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${person.name} — Forward Deployed Engineer`,
+    title: `${person.name} — ${person.currentRole}`,
     description: DESCRIPTION,
   },
   robots: {
@@ -100,8 +82,8 @@ const personSchema = {
   "@type": "Person",
   "@id": SITE_URL + "/#person",
   name: person.name,
+  alternateName: ["Agoeng Denisa", "Agung Denisa"],
   url: SITE_URL,
-  mainEntityOfPage: { "@type": "ProfilePage", "@id": SITE_URL + "/" },
   image: SITE_URL + "/opengraph-image",
   jobTitle: person.currentRole,
   description: DESCRIPTION,
@@ -128,6 +110,16 @@ const personSchema = {
     new Set(stackGroups.flatMap((group) => group.items))
   ),
   sameAs: [person.linkedin, person.github],
+};
+
+/** ProfilePage node tying the page to the Person entity. */
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": SITE_URL + "/",
+  url: SITE_URL,
+  dateModified: CONTENT_UPDATED,
+  mainEntity: { "@id": SITE_URL + "/#person" },
 };
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -161,6 +153,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
         />
       </head>
       <body className="antialiased">

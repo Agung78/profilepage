@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import type { CaseStudy as Study } from "@/lib/content";
 
@@ -30,6 +31,12 @@ export function CaseStudy({ study }: { study: Study }) {
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <Link
+          href={`/work/${study.slug}`}
+          className="inline-flex text-sm font-semibold text-ink underline decoration-flare underline-offset-4 transition-colors hover:text-flare"
+        >
+          Read the deployment
+        </Link>
       </div>
     </Reveal>
   );

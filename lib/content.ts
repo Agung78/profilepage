@@ -1,6 +1,6 @@
 /**
  * Single source of truth for every piece of profile copy.
- * Sourced from LinkedIn (2026-10-13). Update this file, never hardcode copy in components.
+ * Sourced from LinkedIn (2026-12-08). Update this file, never hardcode copy in components.
  */
 
 export const SITE_URL = "https://agoengdenisa.vercel.app";
@@ -8,12 +8,11 @@ export const SITE_URL = "https://agoengdenisa.vercel.app";
 export const person = {
   name: "Mas Agung Denisa Bekam",
   shortName: "Agoeng Denisa",
-  headline:
-    "Forward Deployed & Platform Engineer | Vue · NestJS · Next.js · GCP | Data Pipelines (BigQuery, Databricks) | Co-Founder @AIWorkLabs",
-  currentRole: "Forward Deployed Engineer",
+  headline: "Head of AI Enablement at HeyRCG!",
+  currentRole: "Head of AI Enablement",
   currentCompany: "HeyRCG!",
   concurrentRole: "Co-Founder & CTO",
-  concurrentCompany: "AI WorkLabs",
+  concurrentCompany: "Kyron Engineering",
   location: "Bali, Indonesia",
   remoteFor: "Australia · Singapore · Remote",
   email: "agungmethodist78@gmail.com",
@@ -25,14 +24,14 @@ export const person = {
 
 export const summary = [
   "I go where the client's problem is, learn it from the inside, and ship the system that solves it to production.",
-  "Former Assistant Professor, now embedded with clients at HeyRCG! in Australia: translating business requirements into architecture, then building, deploying and operating it across Vue, NestJS, GCP and data pipelines on BigQuery, Snowflake and Databricks. Teaching taught me to explain the same system to an engineer and to a venue manager.",
+  "Former Assistant Professor. At HeyRCG! in Australia I lead the AI Enablement division and stay embedded with clients: translating business requirements into architecture, then building, deploying and operating it across Vue, NestJS, GCP and data pipelines on BigQuery, Snowflake and Databricks. Teaching taught me to explain the same system to an engineer and to a venue manager.",
 ] as const;
 
 /** Hero ledger: the engagement in four facts. */
 export const nowStrip = [
-  { label: "Embedded at", value: "HeyRCG!, Australia · Remote, since Mar 2026" },
+  { label: "Leading", value: "AI Enablement at HeyRCG!, Australia · Remote, since Nov 2026" },
   { label: "Running", value: "A 4-service platform for multi-venue hospitality" },
-  { label: "Also", value: "Co-Founder & CTO, AI WorkLabs" },
+  { label: "Also", value: "Co-Founder & CTO, Kyron Engineering" },
   { label: "Based", value: "Bali, Indonesia" },
 ] as const;
 
@@ -61,6 +60,7 @@ export const engagement = [
 ] as const;
 
 export type CaseStudy = {
+  slug: string;
   client: string;
   title: string;
   period: string;
@@ -72,6 +72,7 @@ export type CaseStudy = {
 
 export const caseStudies: readonly CaseStudy[] = [
   {
+    slug: "tmrw-labs-wifi-customer-intelligence",
     client: "TMRW LABS",
     title: "WiFi onboarding and customer intelligence for multi-venue hospitality",
     period: "2026 — Present",
@@ -84,6 +85,7 @@ export const caseStudies: readonly CaseStudy[] = [
     tech: ["Vue 3", "NestJS", "Express", "Prisma", "Snowflake", "BigQuery"],
   },
   {
+    slug: "adfc-pns-system",
     client: "Australian Dairy Farmers Corporation",
     title: "PNS System and PNS Estimator",
     period: "2026 — Present",
@@ -96,6 +98,7 @@ export const caseStudies: readonly CaseStudy[] = [
     tech: ["GCP", "Cloud Run", "Postgres", "CI/CD", "SAST / DAST"],
   },
   {
+    slug: "customer-zero-framework",
     client: "Customer Zero",
     title: "Customer Zero Framework & Applied AI | IKMJ",
     period: "2026 — Present",
@@ -108,6 +111,7 @@ export const caseStudies: readonly CaseStudy[] = [
     tech: ["Vue 3", "NestJS", "Prisma", "GCP", "CI/CD"],
   },
   {
+    slug: "aia-payez-nextjs-migration",
     client: "AIA Singapore",
     title: "PayEZ payment gateway: Java to Next.js, then end-to-end ownership",
     period: "2021 — 2026",
@@ -120,6 +124,7 @@ export const caseStudies: readonly CaseStudy[] = [
     tech: ["Next.js", "Storybook", "Adobe Analytics", "Chainlit"],
   },
   {
+    slug: "aia-datamart-azure-databricks",
     client: "AIA Singapore",
     title: "Datamart migration to Azure Databricks",
     period: "2021 — 2022",
@@ -168,31 +173,61 @@ export type Role = {
 export const roles: readonly Role[] = [
   {
     company: "HeyRCG!",
+    title: "Head of AI Enablement",
+    type: "Full-time",
+    period: "Nov 2026 — Present",
+    location: "Australia · Remote",
+    current: true,
+    points: [
+      "Lead HeyRCG's new AI Enablement division: client ownership, solution design and delivery.",
+      "Own client accounts end to end: discovery, proposals, architecture and delivery (8DP Engineering CMMS, Mexicola customer sync, financial audit).",
+      "Built Collaboripe, the division's internal AI-enablement platform: SOP and skills wiki with OIDC auth and role-based access.",
+      "Define AI-led delivery standards: reusable agent skills, QA end-to-end scenarios and security audit baselines.",
+    ],
+  },
+  {
+    company: "HeyRCG!",
     title: "Forward Deployed Engineer",
     type: "Full-time",
     period: "Mar 2026 — Present",
     location: "Australia · Remote",
     current: true,
     points: [
-      "Built and operate a 4-service distributed system (API, dashboard, cron scheduler, queue consumer) for WiFi captive-portal onboarding and customer analytics across multi-venue hospitality networks.",
-      "Vue 3, NestJS, Express and Prisma across production apps, including the TMRW LABS WiFi Portal and the Customer Zero management dashboard.",
+      "Platform engineering (TMRW LABS): built and operate a 4-service distributed system (NestJS API, Vue dashboard, cron scheduler, BullMQ queue consumer) for WiFi captive-portal onboarding and customer intelligence across multi-venue hospitality networks. 1,400+ commits since 2025.",
+      "Integrations: shipped POS, CRM and booking syncs for GymMaster, Revasi, Abacus, Moka, Quinos Cloud, SevenRooms, Mailchimp and TikTok Ads, with retries, backoff, webhooks and concurrency locks.",
+      "Customer Zero: designed a multi-tenant data-connector platform (Vue 3, Express, Prisma) with OAuth adapters (GA4, Google Ads, Meta Ads, Shopify, Xero, Clockify), a GCP Secret Manager credential vault, invitation and audit modules, an MCP surface and a brand design system.",
+      "Analytics and observability: report-readiness and customer-summary pipelines (opt-in rate, cohort retention, POS analytics) and PostHog product analytics with privacy-safe session replay.",
+      "Security and hardening: OAuth one-time code exchange, Helmet/HSTS/CSP headers, open-redirect and XSS fixes, secret redaction in logs, SAST/DAST scanning and CVE remediation.",
       "Architected and scaled GCP infrastructure (Cloud Run, managed Postgres, CI/CD) for tmrwlabs.io, the Australian Dairy Farmers Corporation PNS System and Customer Zero.",
-      "Analytics pipelines over Snowflake and BigQuery powering repeat-visit rates, cross-venue visitation and discovery-source attribution for client dashboards.",
-      "Continuous CVE tracking and remediation, dependency auditing, and automated SAST/DAST in CI.",
       "Translate business requirements into best-fit architecture and sequence delivery against long-term goals.",
+    ],
+  },
+  {
+    company: "Kyron Engineering",
+    title: "Co-Founder & CTO",
+    type: "Full-time",
+    period: "Oct 2026 — Present",
+    location: "Bali, Indonesia · Hybrid",
+    current: true,
+    points: [
+      "Co-founded an embedded engineering capability partner that builds and operates systems with clients and measures progress toward their independence.",
+      "Own technical strategy, systems architecture, reliability engineering and technical standards.",
+      "Review every project proposal and system blueprint for feasibility, maintainability and security.",
+      "Lead delivery engineering, hiring and mentoring, platform IP and technical risk.",
     ],
   },
   {
     company: "AI WorkLabs",
     title: "Co-Founder & CTO",
     type: "Part-time",
-    period: "Jan 2025 — Present",
+    period: "Jan 2025 — Dec 2026",
     location: "Indonesia",
-    current: true,
+    current: false,
     points: [
-      "AI agent products that automate team alerts and predict customer churn risk.",
-      "Took the architecture from prototype to production; build and mentor the team.",
-      "Scope AI solutions to each client's goals.",
+      "Founded and led engineering for AI agent products that automate team alerts and predict customer churn risk.",
+      "Designed the platform architecture end to end, from prototype through production deployment.",
+      "Built and mentored the engineering team, setting technical standards and delivery practices.",
+      "Translated client business goals into scoped AI solutions.",
     ],
   },
   {
@@ -200,7 +235,7 @@ export const roles: readonly Role[] = [
     title: "Programming Teacher",
     type: "Freelance",
     period: "Jul 2021 — Present",
-    location: "Bali",
+    location: "Bali, Indonesia · Remote",
     current: true,
     points: [
       "JavaScript and Phaser3 game development, a pro full-stack course, web development and React Native.",

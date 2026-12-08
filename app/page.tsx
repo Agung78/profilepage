@@ -75,7 +75,7 @@ export default function Home() {
         <Section
           id="journey"
           title="From lecture hall to production platforms"
-          lede="Seven years of teaching, data engineering, fintech and client-embedded platform work. Roles overlap; AI WorkLabs and Timedoor run alongside full-time work."
+          lede="Eight years of teaching, data engineering, fintech and client-embedded platform work. Roles overlap; Kyron Engineering and Timedoor run alongside full-time work."
         >
           <CareerTimeline />
           <div className="mt-16">

@@ -1,0 +1,21 @@
+# Mas Agung Denisa Bekam
+
+> Head of AI Enablement at HeyRCG!, based in Bali, Indonesia, working remotely for Australia and Singapore. Leads the AI Enablement division in Australia and is Co-Founder & CTO of Kyron Engineering. Goes where the client's problem is, translates business requirements into architecture, and ships and operates the system in production across Vue, NestJS, Express, Prisma, GCP and data pipelines on BigQuery, Snowflake and Databricks. Former Assistant Professor.
+
+## Links
+
+- [Site](https://agoengdenisa.vercel.app/): profile website
+- [LinkedIn](https://www.linkedin.com/in/agung78/)
+- [GitHub](https://github.com/Agung78/)
+
+## Roles
+
+- Head of AI Enablement, HeyRCG! (Nov 2026 — Present)
+- Forward Deployed Engineer, HeyRCG! (Mar 2026 — Present)
+- Co-Founder & CTO, Kyron Engineering (Oct 2026 — Present)
+- Co-Founder & CTO, AI WorkLabs (Jan 2025 — Dec 2026)
+- Programming Teacher, PT. Timedoor Indonesia (Jul 2021 — Present)
+- Full-Stack Engineer (Lead, PayEZ), AIA Singapore (Apr 2022 — Feb 2026)
+- Data Engineer, AIA Singapore (May 2021 — Apr 2022)
+- Computer Teacher, Yayasan Perguruan Sutomo (Jul 2018 — Jun 2021)
+- Assistant Professor, Universitas Mikroskil (Jul 2018 — May 2021)

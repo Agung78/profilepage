@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/lib/icons";
 import { navItems, person } from "@/lib/content";
 
-export function SiteNav() {
+/** `base="/"` on sub-pages so hash links point at the home page sections. */
+export function SiteNav({ base = "" }: { base?: string }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -25,14 +26,14 @@ export function SiteNav() {
         aria-label={`${person.shortName} primary`}
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
       >
-        <a href="#top" className="-my-3 py-3 font-display text-lg text-ink">
+        <a href={`${base}#top`} className="-my-3 py-3 font-display text-lg text-ink">
           {person.shortName}
         </a>
 
         <ul className="hidden items-center gap-8 text-base sm:flex">
           {navItems.map((item) => (
             <li key={item.href}>
-              <a href={item.href} className="text-ink-soft transition-colors hover:text-flare">
+              <a href={`${base}${item.href}`} className="text-ink-soft transition-colors hover:text-flare">
                 {item.label}
               </a>
             </li>
@@ -80,7 +81,7 @@ export function SiteNav() {
               style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
             >
               <a
-                href={item.href}
+                href={`${base}${item.href}`}
                 onClick={() => setOpen(false)}
                 className="block py-3.5 font-display text-xl text-ink"
               >
