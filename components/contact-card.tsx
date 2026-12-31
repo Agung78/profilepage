@@ -1,67 +1,116 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/lib/icons";
 import { person } from "@/lib/content";
 
+type CopyState = "idle" | "copied" | "error";
+
 export function ContactCard() {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>("idle");
+  const emailLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
+    if (copyState === "idle") return;
+    const ms = copyState === "error" ? 3600 : 2200;
+    const timer = window.setTimeout(() => setCopyState("idle"), ms);
     return () => window.clearTimeout(timer);
-  }, [copied]);
+  }, [copyState]);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(person.email);
-      setCopied(true);
+      setCopyState("copied");
     } catch {
-      /* Clipboard blocked (insecure context or denied permission) — the
-         mailto link beside this button remains the working path. */
+      /* Clipboard blocked — highlight the email text so Cmd/Ctrl+C works immediately,
+         and surface inline guidance while the mailto link beside it remains usable. */
+      try {
+        const el = emailLinkRef.current;
+        if (el && typeof window.getSelection === "function") {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        }
+      } catch {
+        // Ignore selection errors in restricted environments.
+      }
+      setCopyState("error");
     }
   };
 
   return (
     <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
       <div>
-        <p className="font-mono text-xs text-[#B9B2A2]">
-          Email
-        </p>
+        <p className="font-mono text-xs text-paper-mute">Email</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-                    <a
+          <a
+            ref={emailLinkRef}
             href={`mailto:${person.email}`}
-            className="inline-block break-all py-2 font-display text-xl text-paper underline decoration-flare-bright decoration-2 transition-colors hover:text-flare-bright sm:break-normal sm:text-4xl"
+            className="inline-block break-all py-2 font-display text-xl font-normal text-paper underline decoration-flare-bright decoration-2 transition-colors hover:text-flare-bright sm:break-normal sm:text-4xl"
           >
             {person.email}
           </a>
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex min-h-11 items-center gap-1.5 border border-paper/60 px-3.5 py-1.5 font-mono text-xs text-paper transition-colors hover:bg-paper hover:text-ink"
+            className={`group inline-flex min-h-11 min-w-[6.75rem] items-center justify-center border px-3.5 py-2 text-sm font-semibold transition-colors ${
+              copyState === "copied"
+                ? "border-flare-bright text-flare-bright"
+                : copyState === "error"
+                  ? "border-flare-bright/70 text-paper-soft hover:bg-paper hover:text-ink"
+                  : "border-paper/60 text-paper hover:bg-paper hover:text-ink"
+            }`}
           >
-            {copied ? (
-              <>
-                <Icon
-                  icon="solar:check-circle-linear"
-                  className="h-3.5 w-3.5"
-                  aria-hidden="true"
-                />
-                Copied
-              </>
-            ) : (
-              <>
-                <Icon icon="solar:copy-linear" className="h-3.5 w-3.5" aria-hidden="true" />
-                Copy
-              </>
-            )}
+            <span className="inline-flex items-center gap-1.5 transition-transform duration-150 ease-out-quart group-active:translate-y-px">
+              {copyState === "copied" ? (
+                <>
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="h-4 w-4 shrink-0"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      pathLength={1}
+                      d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="animate-check-draw"
+                    />
+                  </svg>
+                  Copied
+                </>
+              ) : copyState === "error" ? (
+                "Email selected"
+              ) : (
+                <>
+                  <Icon icon="solar:copy-linear" className="h-4 w-4" aria-hidden="true" />
+                  Copy
+                </>
+              )}
+            </span>
           </button>
-          {/* Announce the copy result to screen readers. */}
-          <span aria-live="polite" className="sr-only">
-            {copied ? "Email address copied to clipboard" : ""}
-          </span>
         </div>
+        <p
+          aria-live="polite"
+          className={`mt-1.5 min-h-[1.35rem] text-sm transition-opacity duration-200 ${
+            copyState === "copied"
+              ? "text-flare-bright opacity-100"
+              : copyState === "error"
+                ? "text-paper-soft opacity-100"
+                : "opacity-0"
+          }`}
+        >
+          {copyState === "copied"
+            ? "Copied to clipboard — ready to paste."
+            : copyState === "error"
+              ? "Clipboard blocked — email highlighted above, or click it to open your mail app."
+              : "\u00A0"}
+        </p>
       </div>
 
       <ul className="flex flex-wrap gap-3">
@@ -70,10 +119,18 @@ export function ContactCard() {
             href={person.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-paper/60 min-h-11 px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+            className="group inline-flex min-h-11 items-center border border-paper/60 px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
           >
-            <Icon icon="solar:case-round-linear" className="h-4 w-4" aria-hidden="true" />
-            LinkedIn
+            <span className="inline-flex items-center gap-2 transition-transform duration-150 ease-out-quart group-active:translate-y-px">
+              <Icon icon="solar:case-round-linear" className="h-4 w-4" aria-hidden="true" />
+              LinkedIn
+              <Icon
+                icon="solar:arrow-right-up-linear"
+                className="h-3.5 w-3.5 text-paper-mute transition-[color,transform] duration-150 ease-out-quart group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+                aria-hidden="true"
+              />
+            </span>
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         </li>
         <li>
@@ -81,10 +138,18 @@ export function ContactCard() {
             href={person.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-paper/60 min-h-11 px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+            className="group inline-flex min-h-11 items-center border border-paper/60 px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
           >
-            <Icon icon="solar:code-square-linear" className="h-4 w-4" aria-hidden="true" />
-            GitHub
+            <span className="inline-flex items-center gap-2 transition-transform duration-150 ease-out-quart group-active:translate-y-px">
+              <Icon icon="solar:code-square-linear" className="h-4 w-4" aria-hidden="true" />
+              GitHub
+              <Icon
+                icon="solar:arrow-right-up-linear"
+                className="h-3.5 w-3.5 text-paper-mute transition-[color,transform] duration-150 ease-out-quart group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+                aria-hidden="true"
+              />
+            </span>
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         </li>
         <li>
@@ -92,10 +157,17 @@ export function ContactCard() {
             href={person.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-paper min-h-11 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-flare-bright"
+            className="group inline-flex min-h-11 items-center bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-flare-bright"
           >
-            <Icon icon="solar:download-linear" className="h-4 w-4" aria-hidden="true" />
-            Résumé (PDF)
+            <span className="inline-flex items-center gap-2 transition-transform duration-150 ease-out-quart group-active:translate-y-px">
+              <Icon
+                icon="solar:download-linear"
+                className="h-4 w-4 transition-transform duration-150 ease-out-quart group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
+              Résumé (PDF)
+            </span>
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         </li>
       </ul>
@@ -134,12 +206,27 @@ export function SocialRow() {
               : {})}
             className="inline-flex h-11 w-11 items-center justify-center border border-paper/60 text-paper transition-colors hover:bg-paper hover:text-ink"
           >
-            {/* Icon-only links previously had no accessible name at all. */}
-            <span className="sr-only">{label}</span>
+            <span className="sr-only">
+              {external ? `${label} (opens in new tab)` : label}
+            </span>
             <Icon icon={icon} className="h-4 w-4" aria-hidden="true" />
           </a>
         </li>
       ))}
     </ul>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="on-ink bg-ink text-paper">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 border-t border-paper/15 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p className="text-sm text-paper-soft">
+          © {new Date().getFullYear()} {person.name} · {person.currentRole},{" "}
+          {person.currentCompany}
+        </p>
+        <SocialRow />
+      </div>
+    </footer>
   );
 }

@@ -1,6 +1,6 @@
 /**
  * Single source of truth for every piece of profile copy.
- * Sourced from LinkedIn (2026-12-08). Update this file, never hardcode copy in components.
+ * Sourced from LinkedIn (2026-12-31). Update this file, never hardcode copy in components.
  */
 
 export const SITE_URL = "https://agoengdenisa.vercel.app";
@@ -11,7 +11,7 @@ export const person = {
   headline: "Head of AI Enablement at HeyRCG!",
   currentRole: "Head of AI Enablement",
   currentCompany: "HeyRCG!",
-  concurrentRole: "Co-Founder & CTO",
+  concurrentRole: "Co-Founder & Chief Technology Officer",
   concurrentCompany: "Kyron Engineering",
   location: "Bali, Indonesia",
   remoteFor: "Australia · Singapore · Remote",
@@ -23,16 +23,15 @@ export const person = {
 } as const;
 
 export const summary = [
-  "I go where the client's problem is, learn it from the inside, and ship the system that solves it to production.",
-  "Former Assistant Professor. At HeyRCG! in Australia I lead the AI Enablement division and stay embedded with clients: translating business requirements into architecture, then building, deploying and operating it across Vue, NestJS, GCP and data pipelines on BigQuery, Snowflake and Databricks. Teaching taught me to explain the same system to an engineer and to a venue manager.",
+  "Head of AI Enablement at HeyRCG! in Australia and Co-Founder & CTO at Kyron Engineering. I translate client business problems into architecture, then ship and operate production platforms across Vue, NestJS, Next.js, GCP, BigQuery and Snowflake.",
+  "Former Assistant Professor. Teaching taught me to explain the same system to an engineer and to a venue manager.",
 ] as const;
 
-/** Hero ledger: the engagement in four facts. */
+/** Hero ledger: active commitments in three facts. */
 export const nowStrip = [
-  { label: "Leading", value: "AI Enablement at HeyRCG!, Australia · Remote, since Nov 2026" },
-  { label: "Running", value: "A 4-service platform for multi-venue hospitality" },
-  { label: "Also", value: "Co-Founder & CTO, Kyron Engineering" },
-  { label: "Based", value: "Bali, Indonesia" },
+  { label: "Leading", value: "AI Enablement at HeyRCG! (Australia · Remote, since Nov 2026)" },
+  { label: "Building", value: "Kyron Engineering as Co-Founder & CTO (Bali · Hybrid, since Oct 2026)" },
+  { label: "Based", value: "Bali, Indonesia · Working across Australia, Singapore & Remote" },
 ] as const;
 
 /** How an engagement runs. Each step restates work already described in caseStudies / roles. */
@@ -59,11 +58,164 @@ export const engagement = [
   },
 ] as const;
 
+export type SystemTier = {
+  label: string;
+  items: readonly string[];
+};
+
+export type SystemArchitecture = {
+  id: string;
+  name: string;
+  role: string;
+  summary: string;
+  fact: string;
+  caseStudySlug: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  tiers: readonly [SystemTier, SystemTier, SystemTier];
+};
+
+export const systemArchitectures: readonly SystemArchitecture[] = [
+  {
+    id: "tmrw-labs",
+    name: "TMRW LABS",
+    role: "Forward Deployed Engineer · HeyRCG!",
+    summary:
+      "4-service distributed hospitality platform powering WiFi onboarding and cross-venue customer intelligence.",
+    fact: "1,400+ commits since 2025",
+    caseStudySlug: "tmrw-labs-wifi-customer-intelligence",
+    liveUrl: "https://tmrwlabs.io/",
+    liveLabel: "tmrwlabs.io",
+    tiers: [
+      {
+        label: "Edge & sources",
+        items: [
+          "WiFi captive portal",
+          "8 POS, CRM & booking syncs (Moka, SevenRooms, Mailchimp, TikTok Ads +4)",
+        ],
+      },
+      {
+        label: "Core services",
+        items: [
+          "NestJS API",
+          "Vue 3 dashboard",
+          "Cron scheduler",
+          "BullMQ queue consumer",
+        ],
+      },
+      {
+        label: "Analytics & hardening",
+        items: [
+          "Snowflake & BigQuery pipelines",
+          "PostHog privacy-safe replay",
+          "GCP Cloud Run with SAST / DAST",
+        ],
+      },
+    ],
+  },
+  {
+    id: "customer-zero",
+    name: "Customer Zero",
+    role: "Forward Deployed Engineer · HeyRCG!",
+    summary:
+      "Multi-tenant data-connector platform unifying marketing, commerce and finance APIs behind a governed vault.",
+    fact: "6 OAuth adapters + MCP surface",
+    caseStudySlug: "customer-zero-framework",
+    liveUrl: "https://customerzero.ikmj.com.au/",
+    liveLabel: "customerzero.ikmj.com.au",
+    tiers: [
+      {
+        label: "OAuth connectors",
+        items: ["GA4 & Google Ads", "Meta Ads & Shopify", "Xero & Clockify"],
+      },
+      {
+        label: "Platform core",
+        items: [
+          "Vue 3 + brand design system",
+          "Express + Prisma API",
+          "GCP Secret Manager vault",
+        ],
+      },
+      {
+        label: "Governance & AI",
+        items: [
+          "Invitation & audit modules",
+          "MCP tool surface",
+          "OAuth one-time code + CSP / HSTS",
+        ],
+      },
+    ],
+  },
+  {
+    id: "collaboripe",
+    name: "AI Enablement & CollaboRipe",
+    role: "Head of AI Enablement · HeyRCG!",
+    summary:
+      "Internal SOP and agent-skills platform backing end-to-end client delivery across hospitality and engineering.",
+    fact: "OIDC + RBAC · 3 client tracks",
+    caseStudySlug: "heyrcg-ai-enablement-collaboripe",
+    liveUrl: "https://wiki.heyrcg.com/",
+    liveLabel: "wiki.heyrcg.com",
+    tiers: [
+      {
+        label: "Internal platform",
+        items: [
+          "CollaboRipe SOP & skills wiki",
+          "OIDC auth & RBAC",
+          "Reusable agent skills",
+        ],
+      },
+      {
+        label: "Delivery standards",
+        items: [
+          "Discovery & proposals",
+          "Architecture blueprints",
+          "E2E QA & security audit baselines",
+        ],
+      },
+      {
+        label: "Client accounts",
+        items: [
+          "8DP Engineering CMMS",
+          "Mexicola customer sync",
+          "Financial audit",
+        ],
+      },
+    ],
+  },
+] as const;
+
+export const proofFigures = [
+  {
+    figure: "1,400+",
+    label: "Commits since 2025",
+    detail:
+      "Across the 4-service TMRW LABS hospitality platform (API, dashboard, cron, BullMQ consumer).",
+  },
+  {
+    figure: "Weeks → Hours",
+    label: "Datamart turnaround",
+    detail:
+      "AIA Singapore PL/SQL stored procedures rewritten to PySpark and SparkSQL on Azure Databricks.",
+  },
+  {
+    figure: "3 cycles",
+    label: "Pen-tests remediated",
+    detail:
+      "EY, Accenture and Black Duck security cycles resolved on the AIA Singapore PayEZ gateway.",
+  },
+] as const;
+
+export type CaseStudyDomain = "AI & Platforms" | "Data & Cloud" | "Fintech";
+
 export type CaseStudy = {
   slug: string;
   client: string;
   title: string;
   period: string;
+  domain: CaseStudyDomain;
+  liveUrl?: string;
+  liveLabel?: string;
   problem: string;
   deployed: string;
   outcome: string;
@@ -76,6 +228,9 @@ export const caseStudies: readonly CaseStudy[] = [
     client: "TMRW LABS",
     title: "WiFi onboarding and customer intelligence for multi-venue hospitality",
     period: "2026 — Present",
+    domain: "AI & Platforms",
+    liveUrl: "https://tmrwlabs.io/",
+    liveLabel: "tmrwlabs.io",
     problem:
       "Hospitality venues put guests on WiFi but could not see who comes back, who visits more than one venue, or where guests discovered them.",
     deployed:
@@ -85,10 +240,29 @@ export const caseStudies: readonly CaseStudy[] = [
     tech: ["Vue 3", "NestJS", "Express", "Prisma", "Snowflake", "BigQuery"],
   },
   {
+    slug: "heyrcg-ai-enablement-collaboripe",
+    client: "HeyRCG!",
+    title: "AI Enablement division and CollaboRipe internal platform",
+    period: "Nov 2026 — Present",
+    domain: "AI & Platforms",
+    liveUrl: "https://wiki.heyrcg.com/",
+    liveLabel: "wiki.heyrcg.com",
+    problem:
+      "HeyRCG! needed a dedicated AI Enablement division with repeatable delivery standards, shared operational playbooks, and end-to-end technical ownership across client accounts.",
+    deployed:
+      "Built CollaboRipe, the division's internal SOP and skills wiki with OIDC authentication and role-based access control, alongside reusable agent skills, E2E QA scenarios, and security audit baselines. Owned client discovery, proposals, architecture and delivery for 8DP Engineering CMMS, Mexicola customer sync, and financial audit.",
+    outcome:
+      "Division operating across active client accounts with standardized AI-led delivery practices and an internal knowledge platform in production.",
+    tech: ["OIDC", "RBAC", "Agent Skills", "E2E QA", "Security Baselines"],
+  },
+  {
     slug: "adfc-pns-system",
     client: "Australian Dairy Farmers Corporation",
     title: "PNS System and PNS Estimator",
     period: "2026 — Present",
+    domain: "Data & Cloud",
+    liveUrl: "https://pns-frontend-prod-13575056249.australia-southeast1.run.app/",
+    liveLabel: "PNS Estimator",
     problem:
       "A production system for an Australian industry body needed infrastructure that could scale and stay secure without a platform team behind it.",
     deployed:
@@ -102,6 +276,9 @@ export const caseStudies: readonly CaseStudy[] = [
     client: "Customer Zero",
     title: "Customer Zero Framework & Applied AI | IKMJ",
     period: "2026 — Present",
+    domain: "AI & Platforms",
+    liveUrl: "https://customerzero.ikmj.com.au/",
+    liveLabel: "customerzero.ikmj.com.au",
     problem:
       "Customer Zero needed a management dashboard and a platform to run it on, shaped around how the client actually works.",
     deployed:
@@ -115,6 +292,9 @@ export const caseStudies: readonly CaseStudy[] = [
     client: "AIA Singapore",
     title: "PayEZ payment gateway: Java to Next.js, then end-to-end ownership",
     period: "2021 — 2026",
+    domain: "Fintech",
+    liveUrl: "https://payez2.aia.com.sg/",
+    liveLabel: "payez2.aia.com.sg",
     problem:
       "AIA's PayEZ gateway ran on Java, slow to change and inconsistent across surfaces, while sitting under repeated penetration testing and compliance scrutiny.",
     deployed:
@@ -128,6 +308,7 @@ export const caseStudies: readonly CaseStudy[] = [
     client: "AIA Singapore",
     title: "Datamart migration to Azure Databricks",
     period: "2021 — 2022",
+    domain: "Data & Cloud",
     problem:
       "PL/SQL stored procedures ground through the Datamart on a cycle measured in weeks.",
     deployed:
@@ -160,6 +341,13 @@ export const stackGroups = [
   },
 ] as const;
 
+export type RoleCategory = "leadership" | "engineering" | "teaching";
+
+export type RoleLink = {
+  label: string;
+  href: string;
+};
+
 export type Role = {
   company: string;
   title: string;
@@ -167,6 +355,8 @@ export type Role = {
   period: string;
   location: string;
   current: boolean;
+  category: RoleCategory;
+  links?: readonly RoleLink[];
   points: readonly string[];
 };
 
@@ -178,6 +368,12 @@ export const roles: readonly Role[] = [
     period: "Nov 2026 — Present",
     location: "Australia · Remote",
     current: true,
+    category: "leadership",
+    links: [
+      { label: "CollaboRipe", href: "https://wiki.heyrcg.com/" },
+      { label: "8Degree Projects", href: "https://8dp.co/" },
+      { label: "Will Meyrick", href: "https://willmeyrick.com/" },
+    ],
     points: [
       "Lead HeyRCG's new AI Enablement division: client ownership, solution design and delivery.",
       "Own client accounts end to end: discovery, proposals, architecture and delivery (8DP Engineering CMMS, Mexicola customer sync, financial audit).",
@@ -192,28 +388,39 @@ export const roles: readonly Role[] = [
     period: "Mar 2026 — Present",
     location: "Australia · Remote",
     current: true,
+    category: "engineering",
+    links: [
+      { label: "TMRW LABS", href: "https://tmrwlabs.io/" },
+      { label: "Customer Zero", href: "https://customerzero.ikmj.com.au/" },
+      {
+        label: "PNS Estimator",
+        href: "https://pns-frontend-prod-13575056249.australia-southeast1.run.app/",
+      },
+    ],
     points: [
-      "Platform engineering (TMRW LABS): built and operate a 4-service distributed system (NestJS API, Vue dashboard, cron scheduler, BullMQ queue consumer) for WiFi captive-portal onboarding and customer intelligence across multi-venue hospitality networks. 1,400+ commits since 2025.",
-      "Integrations: shipped POS, CRM and booking syncs for GymMaster, Revasi, Abacus, Moka, Quinos Cloud, SevenRooms, Mailchimp and TikTok Ads, with retries, backoff, webhooks and concurrency locks.",
-      "Customer Zero: designed a multi-tenant data-connector platform (Vue 3, Express, Prisma) with OAuth adapters (GA4, Google Ads, Meta Ads, Shopify, Xero, Clockify), a GCP Secret Manager credential vault, invitation and audit modules, an MCP surface and a brand design system.",
-      "Analytics and observability: report-readiness and customer-summary pipelines (opt-in rate, cohort retention, POS analytics) and PostHog product analytics with privacy-safe session replay.",
-      "Security and hardening: OAuth one-time code exchange, Helmet/HSTS/CSP headers, open-redirect and XSS fixes, secret redaction in logs, SAST/DAST scanning and CVE remediation.",
+      "Platform engineering (TMRW LABS): built and operate a 4-service distributed system (NestJS API, Vue dashboard, cron scheduler, BullMQ queue consumer) powering WiFi captive-portal onboarding and customer intelligence across multi-venue hospitality networks. 1,400+ commits since 2025.",
+      "Integrations: shipped POS/CRM/booking syncs for GymMaster, Revasi, Abacus, Moka, Quinos Cloud, SevenRooms, Mailchimp and TikTok Ads, with retries, backoff, webhooks and concurrency locks.",
+      "Customer Zero: designed a multi-tenant data-connector platform (Vue 3 + Express + Prisma) with OAuth adapters (GA4, Google Ads, Meta Ads, Shopify, Xero, Clockify), a GCP Secret Manager credential vault, invitation and audit modules, an MCP surface, and a brand design system.",
+      "Analytics and observability: built report-readiness and customer-summary pipelines (opt-in rate, cohort retention, POS analytics) and PostHog product analytics with privacy-safe session replay.",
+      "Security and hardening: OAuth one-time code exchange, Helmet/HSTS/CSP headers, open-redirect and XSS fixes, secret redaction in logs, and SAST/DAST scanning plus CVE remediation.",
       "Architected and scaled GCP infrastructure (Cloud Run, managed Postgres, CI/CD) for tmrwlabs.io, the Australian Dairy Farmers Corporation PNS System and Customer Zero.",
-      "Translate business requirements into best-fit architecture and sequence delivery against long-term goals.",
+      "Technical strategy: turn business requirements into best-fit architecture and sequence delivery against long-term goals.",
     ],
   },
   {
     company: "Kyron Engineering",
-    title: "Co-Founder & CTO",
+    title: "Co-Founder & Chief Technology Officer",
     type: "Full-time",
     period: "Oct 2026 — Present",
     location: "Bali, Indonesia · Hybrid",
     current: true,
+    category: "leadership",
+    links: [{ label: "Kyron Engineering", href: "https://www.kyronengineering.com/contact/" }],
     points: [
-      "Co-founded an embedded engineering capability partner that builds and operates systems with clients and measures progress toward their independence.",
-      "Own technical strategy, systems architecture, reliability engineering and technical standards.",
-      "Review every project proposal and system blueprint for feasibility, maintainability and security.",
-      "Lead delivery engineering, hiring and mentoring, platform IP and technical risk.",
+      "Co-founder and CTO of Kyron Engineering, an embedded engineering capability partner that builds and operates systems with clients and measures progress toward their independence.",
+      "Own technical strategy, systems architecture, reliability engineering, and technical standards.",
+      "Review every project proposal and system blueprint for feasibility, maintainability, and security.",
+      "Lead delivery engineering, hiring and mentoring, platform IP, and technical risk.",
     ],
   },
   {
@@ -221,25 +428,32 @@ export const roles: readonly Role[] = [
     title: "Co-Founder & CTO",
     type: "Part-time",
     period: "Jan 2025 — Dec 2026",
-    location: "Indonesia",
+    location: "Indonesia · On-site",
     current: false,
+    category: "leadership",
+    links: [{ label: "AI WorkLabs", href: "https://www.aiworklabs.com/" }],
     points: [
-      "Founded and led engineering for AI agent products that automate team alerts and predict customer churn risk.",
+      "Founded and lead engineering for AI agent products that automate team alerts and predict customer churn risk.",
       "Designed the platform architecture end to end, from prototype through production deployment.",
-      "Built and mentored the engineering team, setting technical standards and delivery practices.",
-      "Translated client business goals into scoped AI solutions.",
+      "Build and mentor the engineering team, setting technical standards and delivery practices.",
+      "Translate client business goals into scoped AI solutions aligned with company growth objectives.",
     ],
   },
   {
     company: "PT. Timedoor Indonesia",
     title: "Programming Teacher",
     type: "Freelance",
-    period: "Jul 2021 — Present",
+    period: "Jul 2021 — Dec 2026",
     location: "Bali, Indonesia · Remote",
-    current: true,
+    current: false,
+    category: "teaching",
+    links: [{ label: "Timedoor Academy", href: "https://timedooracademy.com/" }],
     points: [
-      "JavaScript and Phaser3 game development, a pro full-stack course, web development and React Native.",
-      "Introductory AI with Keras, NLTK, TensorFlow, scikit-learn and EasyOCR.",
+      "Instructed an intermediate-level course on Vanilla JavaScript and Phaser3, focusing on game development techniques.",
+      "Instructed pro-level course on Full-stack (Frontend, Backend, Database), focusing on end-to-end app development.",
+      "Taught web development using HTML, CSS, and JavaScript, emphasizing front-end design best practices.",
+      "Delivered mobile development training with React Native for cross-platform applications.",
+      "Taught introductory AI with Python using Keras, NLTK, TensorFlow, scikit-learn, and EasyOCR.",
     ],
   },
   {
@@ -247,15 +461,19 @@ export const roles: readonly Role[] = [
     title: "Full-Stack Engineer (Lead, PayEZ)",
     type: "Full-time",
     period: "Apr 2022 — Feb 2026",
-    location: "Hybrid",
+    location: "Singapore · Hybrid",
     current: false,
+    category: "engineering",
+    links: [{ label: "AIA PayEZ", href: "https://payez2.aia.com.sg/" }],
     points: [
-      "Owned the PayEZ payment gateway end to end.",
-      "Led frontend for PayEZ Elevate and a DDS-compliant UI/UX redesign.",
-      "Integrated UOB TMRW and OCBC payments, and PayEZ into the AIA+ Singapore app.",
-      "Remediated three pen-test cycles (EY, Accenture, Black Duck).",
-      "Built an internal ChatGPT-style assistant with Chainlit, Adobe Analytics and a feedback system; healthcare UI/UX and HumanableCX welcome pages.",
-      "Owned business, security and GRC alignment.",
+      "Owned the PayEZ payment gateway end to end: requirements analysis, feature delivery, bug fixes and security hardening.",
+      "Led frontend development for the PayEZ Elevate project and directed a DDS-compliant UI/UX redesign.",
+      "Integrated UOB TMRW and OCBC payment methods, and supported the PayEZ integration into the AIA+ Singapore app.",
+      "Remediated findings across 3 penetration-testing cycles (EY, Accenture, Black Duck), improving performance and security.",
+      "Built an internal ChatGPT-style AI assistant using Chainlit.",
+      "Integrated Adobe Analytics tagging and a customer feedback review system into PayEZ.",
+      "Enhanced UI/UX for a healthcare project and built custom customer welcome pages with HumanableCX.",
+      "Owned business, internal security and GRC (governance, risk, compliance) alignment for PayEZ.",
     ],
   },
   {
@@ -265,19 +483,23 @@ export const roles: readonly Role[] = [
     period: "May 2021 — Apr 2022",
     location: "Singapore",
     current: false,
+    category: "engineering",
     points: [
-      "Migrated PL/SQL to SparkSQL and PySpark on Azure Databricks (Datamart migration, weeks to hours).",
-      "Azure Data Factory pipelines; Autosys converted to JIL scripts.",
-      "Migrated PayEZ from Java to Next.js; Storybook components.",
+      "Converted PL/SQL stored procedures to SparkSQL/PySpark on Azure Databricks as part of the Datamart migration, cutting processing cycles from weeks to hours.",
+      "Developed data pipelines using Azure Data Factory for efficient data integration.",
+      "Migrated the PayEZ payment gateway from Java to Next.js, improving performance and maintainability.",
+      "Created and documented components with Storybook for consistent, tested UI.",
+      "Extracted and transformed Autosys job definitions into new JIL scripts, streamlining job scheduling.",
     ],
   },
   {
     company: "Yayasan Perguruan Sutomo",
     title: "Computer Teacher",
-    type: "",
+    type: "Full-time",
     period: "Jul 2018 — Jun 2021",
-    location: "Medan",
+    location: "Medan, North Sumatra, Indonesia",
     current: false,
+    category: "teaching",
     points: [],
   },
   {
@@ -285,8 +507,9 @@ export const roles: readonly Role[] = [
     title: "Assistant Professor",
     type: "Part-time",
     period: "Jul 2018 — May 2021",
-    location: "Medan",
+    location: "Medan, North Sumatra, Indonesia · On-site",
     current: false,
+    category: "teaching",
     points: [],
   },
 ] as const;
@@ -357,8 +580,9 @@ export const languages = [
 ] as const;
 
 export const navItems = [
-  { href: "#how", label: "Method" },
+  { href: "#systems", label: "Systems" },
   { href: "#work", label: "Work" },
+  { href: "#how", label: "Method" },
   { href: "#stack", label: "Stack" },
   { href: "#journey", label: "Career" },
   { href: "#contact", label: "Contact" },

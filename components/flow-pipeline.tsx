@@ -1,20 +1,31 @@
-import { Reveal } from "@/components/reveal";
 import { engagement } from "@/lib/content";
 
 /** The engagement arc: problem, embedded, shipped, measured. */
 export function FlowPipeline() {
   return (
-    <ol className="mt-12 grid gap-0 border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
-      {engagement.map((item, i) => (
-        <Reveal as="li" key={item.step} delay={i * 0.08} className="relative border-b border-line py-8 sm:pr-8 lg:border-b-0">
-          <div className="flex items-center gap-3" aria-hidden="true">
-            <span className="h-2.5 w-2.5 bg-flare" />
-            <span className="h-px flex-1 bg-line" />
+    <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {engagement.map((item, idx) => (
+        <li
+          key={item.step}
+          className="group relative border-t-2 border-ink pt-5"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -top-[2px] h-[2px] origin-left scale-x-0 bg-flare transition-transform duration-200 ease-out-expo group-hover:scale-x-100"
+          />
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="font-display text-3xl font-light tracking-[-0.02em] text-ink">
+              {item.step}
+            </h3>
+            <span className="font-mono text-xs text-mute tabular" aria-hidden="true">
+              0{idx + 1}
+            </span>
           </div>
-          <h3 className="mt-5 font-display text-3xl text-ink">{item.step}</h3>
-          <p className="mt-2 font-medium text-ink">{item.title}</p>
-          <p className="mt-3 text-pretty text-sm leading-relaxed">{item.body}</p>
-        </Reveal>
+          <p className="mt-3 text-base font-semibold text-ink">{item.title}</p>
+          <p className="mt-2.5 text-pretty text-[0.95rem] leading-relaxed text-ink-soft">
+            {item.body}
+          </p>
+        </li>
       ))}
     </ol>
   );

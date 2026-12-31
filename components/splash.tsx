@@ -16,7 +16,7 @@ export function Splash() {
     let t: ReturnType<typeof setTimeout>;
     const r = requestAnimationFrame(() => {
       setPlay(true);
-      t = setTimeout(() => setGone(true), 1600);
+      t = setTimeout(() => setGone(true), 1150);
     });
     return () => { cancelAnimationFrame(r); clearTimeout(t); };
   }, []);
